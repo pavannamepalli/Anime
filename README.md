@@ -18,12 +18,12 @@ A modern Android application that fetches and displays anime series using the Ji
 ### 2. Anime Detail Page
 - **Video Player**: WebView-based trailer playback with play button
 - **Comprehensive Details**:
-  - Title (English/Japanese)
+  - Title 
   - Plot/Synopsis
   - Genre(s)
-  - Studio(s)
+  - Studio(s) because  Main Cast is not present
   - Number of Episodes
-  - Rating (MAL score)
+  - Rating
 - **Smart Video Handling**:
   - Shows video thumbnail with play button when trailer available
   - Falls back to poster image when no trailer
@@ -130,10 +130,7 @@ app/src/main/java/com/example/anime/
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Android Studio Arctic Fox or later
-- Android SDK 24+ (Android 7.0)
-- Kotlin 1.9.10+
+
 
 ### Installation
 1. Clone the repository
@@ -156,21 +153,6 @@ The app requires the following permissions:
 - `INTERNET`: For API calls
 - `ACCESS_NETWORK_STATE`: For network connectivity checking
 - `ACCESS_WIFI_STATE`: For network state monitoring
-
-## 🎨 UI Components
-
-### Anime List Item
-- **CardView**: Material design card with elevation
-- **ImageView**: Poster image (80x120dp)
-- **TextViews**: Title, episodes, and rating
-- **Click Handler**: Navigation to detail page
-
-### Anime Detail Page
-- **ScrollView**: Scrollable content layout
-- **FrameLayout**: Video/poster container
-- **WebView**: Video player for trailers
-- **TextViews**: All anime details
-- **Play Button**: Custom play button overlay
 
 ## 🔄 Data Flow
 

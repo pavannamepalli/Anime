@@ -42,12 +42,12 @@ class AnimeDetailFragment : Fragment() {
         
         val animeId = arguments?.getInt("animeId") ?: return
         
-        // Initialize with poster image visible by default
+        // Initialize with all video elements hidden
         _binding?.let { binding ->
             binding.videoWebView.visibility = View.GONE
             binding.videoThumbnail.visibility = View.GONE
             binding.playButton.visibility = View.GONE
-            binding.videoPosterImage.visibility = View.VISIBLE
+            binding.videoPosterImage.visibility = View.GONE
         }
         
         setupWebView()
@@ -173,23 +173,20 @@ class AnimeDetailFragment : Fragment() {
                     }
                 }
             } else {
-                // No trailer - show poster image
+                // No trailer - show poster image in video placeholder
                 currentTrailerUrl = null
                 binding.videoWebView.visibility = View.GONE
-                binding.videoThumbnail.visibility = View.GONE
+                binding.videoPosterImage.visibility = View.GONE
+                binding.videoThumbnail.visibility = View.VISIBLE
                 binding.playButton.visibility = View.GONE
-                binding.videoPosterImage.visibility = View.VISIBLE
+                
+                // Load poster image in video thumbnail container
+                anime.images?.jpg?.imageUrl?.let { imageUrl ->
+                    Glide.with(binding.videoThumbnail.context)
+                        .load(imageUrl)
+                        .into(binding.videoThumbnail)
+                }
             }
-            
-            // Always load poster image as fallback
-            anime.images?.jpg?.imageUrl?.let { imageUrl ->
-                Glide.with(binding.videoPosterImage.context)
-                    .load(imageUrl)
-                    .into(binding.videoPosterImage)
-            }
-            
-            // Remove click listener - no redirect to browser
-            binding.videoPosterImage.setOnClickListener(null)
         }
     }
     
