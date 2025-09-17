@@ -39,7 +39,6 @@ class AnimeListViewModel @Inject constructor(
             val isNetworkAvailable = NetworkUtils.isNetworkAvailable(context)
             
             if (isNetworkAvailable) {
-                // Network available - try to fetch from API
                 repository.getTopAnime(currentPage).collect { result ->
                     result.fold(
                         onSuccess = { animeList ->
@@ -57,13 +56,11 @@ class AnimeListViewModel @Inject constructor(
                             currentPage++
                         },
                         onFailure = { error ->
-                            // API failed, try to load cached data
                             loadCachedData()
                         }
                     )
                 }
             } else {
-                // No network - load cached data
                 loadCachedData()
             }
         }
@@ -82,7 +79,6 @@ class AnimeListViewModel @Inject constructor(
                             error = null
                         )
                     } else {
-                        // No cached data and no network
                         _uiState.value = _uiState.value.copy(
                             isLoading = false,
                             error = "No internet connection and no cached data available",

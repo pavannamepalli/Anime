@@ -79,38 +79,30 @@ class AnimeListFragment : Fragment() {
                 _binding?.let { binding ->
                     binding.loadingProgressBar.visibility = if (uiState.isLoading) View.VISIBLE else View.GONE
                     
-                    // Handle no network and no cached data case
                     if (uiState.error != null && uiState.error.contains("No internet connection and no cached data available")) {
                         binding.noNetworkImage.visibility = View.VISIBLE
                         binding.animeRecyclerView.visibility = View.GONE
-                        
-                        // Show snackbar
                         Snackbar.make(binding.root, "No network connection", Snackbar.LENGTH_LONG).show()
                     } else if (uiState.error != null) {
-                        // Other errors - show snackbar
                         binding.noNetworkImage.visibility = View.GONE
                         binding.animeRecyclerView.visibility = View.VISIBLE
                         Snackbar.make(binding.root, uiState.error, Snackbar.LENGTH_LONG).show()
                     } else {
-                        // No error
                         binding.noNetworkImage.visibility = View.GONE
                         binding.animeRecyclerView.visibility = View.VISIBLE
                     }
                     
                     animeAdapter.submitList(uiState.animeList)
                     
-                    // Show offline indicator if in offline mode with cached data
                     if (uiState.isOffline && uiState.animeList.isNotEmpty()) {
                         binding.noNetworkImage.visibility = View.GONE
                         binding.animeRecyclerView.visibility = View.VISIBLE
                         
-                        // Show snackbar for cached data only once when transitioning to offline mode
                         if (!hasShownCachedDataSnackbar) {
                             Snackbar.make(binding.root, "Showing cached data", Snackbar.LENGTH_SHORT).show()
                             hasShownCachedDataSnackbar = true
                         }
                     } else if (!uiState.isOffline) {
-                        // Reset flag when back online
                         hasShownCachedDataSnackbar = false
                     }
                 }

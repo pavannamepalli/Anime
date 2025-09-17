@@ -65,8 +65,8 @@ dependencies {
     implementation(libs.lifecycle.livedata)
     implementation(libs.lifecycle.runtime)
 
-    implementation(libs.hilt.android) // Hilt core dependency
-    ksp(libs.hilt.compiler) // Hilt annotation processor
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.cardview)
