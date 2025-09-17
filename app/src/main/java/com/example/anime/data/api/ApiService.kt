@@ -6,7 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-interface JikanApiService {
+interface ApiService {
     
     @GET("v4/top/anime")
     suspend fun getTopAnime(

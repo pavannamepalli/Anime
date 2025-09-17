@@ -1,6 +1,6 @@
 package com.example.anime.data.repository
 
-import com.example.anime.data.api.JikanApiService
+import com.example.anime.data.api.ApiService
 import com.example.anime.data.database.AnimeDao
 import com.example.anime.data.model.Anime
 import kotlinx.coroutines.flow.Flow
@@ -10,7 +10,7 @@ import javax.inject.Singleton
 
 @Singleton
 class AnimeRepository @Inject constructor(
-    private val apiService: JikanApiService,
+    private val apiService: ApiService,
     private val animeDao: AnimeDao
 ) {
     

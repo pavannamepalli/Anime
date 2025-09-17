@@ -32,9 +32,9 @@ class AnimeAdapter(
         
         fun bind(anime: Anime) {
             binding.apply {
-                titleText.text = anime.titleEnglish ?: anime.title
-                episodesText.text = "${anime.episodes ?: 0} episodes"
-                ratingText.text = anime.score?.toString() ?: "N/A"
+                titleText.text =anime.titleEnglish ?: anime.title
+                episodesText.text = "${anime.episodes ?: 0} Episodes"
+                ratingText.text = "Rating: "+anime.score?.toString() ?: "N/A"
                 
                 anime.images?.jpg?.imageUrl?.let { imageUrl ->
                     Glide.with(posterImage.context)

@@ -1,6 +1,6 @@
 package com.example.anime.di
 
-import com.example.anime.data.api.JikanApiService
+import com.example.anime.data.api.ApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -38,7 +38,7 @@ object NetworkModule {
     
     @Provides
     @Singleton
-    fun provideJikanApiService(retrofit: Retrofit): JikanApiService {
-        return retrofit.create(JikanApiService::class.java)
+    fun provideApiService(retrofit: Retrofit): ApiService {
+        return retrofit.create(ApiService::class.java)
     }
 }

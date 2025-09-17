@@ -107,11 +107,3 @@ class AnimeListViewModel @Inject constructor(
         loadAnime()
     }
 }
-
-data class AnimeListUiState(
-    val animeList: List<Anime> = emptyList(),
-    val isLoading: Boolean = false,
-    val error: String? = null,
-    val hasNextPage: Boolean = true,
-    val isOffline: Boolean = false
-)

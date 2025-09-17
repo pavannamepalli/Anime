@@ -82,10 +82,3 @@ class AnimeDetailViewModel @Inject constructor(
         }
     }
 }
-
-data class AnimeDetailUiState(
-    val anime: Anime? = null,
-    val isLoading: Boolean = false,
-    val error: String? = null,
-    val isOffline: Boolean = false
-)

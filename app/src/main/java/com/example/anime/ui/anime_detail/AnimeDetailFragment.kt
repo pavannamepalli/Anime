@@ -1,5 +1,6 @@
 package com.example.anime.ui.anime_detail
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.anime.databinding.FragmentAnimeDetailBinding
+import com.example.anime.utils.NetworkUtils
+import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -23,6 +26,7 @@ class AnimeDetailFragment : Fragment() {
     
     private val viewModel: AnimeDetailViewModel by viewModels()
     private var currentTrailerUrl: String? = null
+    private var hasShownCachedDataSnackbar = false
     
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -78,10 +82,17 @@ class AnimeDetailFragment : Fragment() {
         _binding?.playButton?.setOnClickListener {
             currentTrailerUrl?.let { url ->
                 _binding?.let { binding ->
-                    binding.videoThumbnail.visibility = View.GONE
-                    binding.playButton.visibility = View.GONE
-                    binding.videoWebView.visibility = View.VISIBLE
-                    binding.videoWebView.loadUrl(url)
+                    // Check if network is available
+                    if (NetworkUtils.isNetworkAvailable(requireContext())) {
+                        // Network available - play video
+                        binding.videoThumbnail.visibility = View.GONE
+                        binding.playButton.visibility = View.GONE
+                        binding.videoWebView.visibility = View.VISIBLE
+                        binding.videoWebView.loadUrl(url)
+                    } else {
+                        // No network - show snackbar
+                        Snackbar.make(binding.root, "No internet connection - can't play video", Snackbar.LENGTH_LONG).show()
+                    }
                 }
             }
         }
@@ -94,17 +105,29 @@ class AnimeDetailFragment : Fragment() {
                     displayAnimeDetails(anime)
                 }
                 
-                // Handle error states
-                if (uiState.error != null) {
-                    // Show error message
+                // Handle no network and no cached data case
+                if (uiState.error != null && uiState.error.contains("No internet connection and no cached data available")) {
                     _binding?.let { binding ->
-                        // You can add error handling UI here if needed
+                        binding.noNetworkImage.visibility = View.VISIBLE
+                        
+                        // Show snackbar
+                        Snackbar.make(binding.root, "No network connection", Snackbar.LENGTH_LONG).show()
                     }
+                } else {
+                    _binding?.noNetworkImage?.visibility = View.GONE
                 }
                 
-                // Show offline indicator if in offline mode
+                // Show snackbar for cached data in offline mode only once
                 if (uiState.isOffline && uiState.anime != null) {
-                    // You can add offline indicator UI here if needed
+                    _binding?.let { binding ->
+                        if (!hasShownCachedDataSnackbar) {
+                            Snackbar.make(binding.root, "Showing cached data", Snackbar.LENGTH_SHORT).show()
+                            hasShownCachedDataSnackbar = true
+                        }
+                    }
+                } else if (!uiState.isOffline) {
+                    // Reset flag when back online
+                    hasShownCachedDataSnackbar = false
                 }
             }
         }
