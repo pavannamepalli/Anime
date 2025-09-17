@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/animeListFragment">
+
+    <fragment
+        android:id="@+id/animeListFragment"
+        android:name="com.example.anime.ui.anime_list.AnimeListFragment"
+        android:label="Anime List"
+        tools:layout="@layout/fragment_anime_list">
+        <action
+            android:id="@+id/action_animeList_to_animeDetail"
+            app:destination="@id/animeDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/animeDetailFragment"
+        android:name="com.example.anime.ui.anime_detail.AnimeDetailFragment"
+        android:label="Anime Detail"
+        tools:layout="@layout/fragment_anime_detail">
+        <argument
+            android:name="animeId"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>

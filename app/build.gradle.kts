@@ -3,7 +3,7 @@
      alias(libs.plugins.kotlin.android)
      alias(libs.plugins.hilt.android) // Apply Hilt plugin
      alias(libs.plugins.navigation.safe.args)
-     kotlin("kapt")
+     alias(libs.plugins.ksp)
  }
 
 android {
@@ -28,6 +28,10 @@ android {
                 "proguard-rules.pro"
             )
         }
+    }
+    
+    buildFeatures {
+        viewBinding = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -62,9 +66,10 @@ dependencies {
     implementation(libs.lifecycle.runtime)
 
     implementation(libs.hilt.android) // Hilt core dependency
-    kapt(libs.hilt.compiler) // Hilt annotation processor
+    ksp(libs.hilt.compiler) // Hilt annotation processor
 
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.cardview)
 
     implementation(libs.paging.runtime.ktx)
 
@@ -77,11 +82,10 @@ dependencies {
     implementation(libs.okhttp.logging)
 
     implementation(libs.glide)
-    kapt(libs.glide.compiler)
+    ksp(libs.glide.compiler)
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
-    kapt(libs.room.compiler)
+    ksp(libs.room.compiler)
 
-    implementation(libs.youtube.player)
 }
