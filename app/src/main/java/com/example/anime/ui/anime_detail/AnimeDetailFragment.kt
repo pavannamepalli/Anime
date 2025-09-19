@@ -26,7 +26,7 @@ class AnimeDetailFragment : Fragment() {
     
     private val viewModel: AnimeDetailViewModel by viewModels()
     private var currentTrailerUrl: String? = null
-    private var hasShownCachedDataSnackbar = false
+    private var cachedSnackbar = false
     
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -96,6 +96,32 @@ class AnimeDetailFragment : Fragment() {
     private fun observeViewModel() {
         lifecycleScope.launch {
             viewModel.uiState.collect { uiState ->
+                _binding?.let { binding ->
+                    binding.loadingContainer.visibility = if (uiState.isLoading) View.VISIBLE else View.GONE
+                    
+                    if (uiState.isLoading) {
+                        binding.titleText.visibility = View.GONE
+                        binding.ratingText.visibility = View.GONE
+                        binding.episodesText.visibility = View.GONE
+                        binding.genresText.visibility = View.GONE
+                        binding.studiosText.visibility = View.GONE
+                        binding.synopsisText.visibility = View.GONE
+                        binding.videoThumbnail.visibility = View.GONE
+                        binding.playButton.visibility = View.GONE
+                        binding.videoWebView.visibility = View.GONE
+                        binding.videoPosterImage.visibility = View.GONE
+                        binding.synposisTextLabel.visibility= View.GONE
+                    } else {
+                        binding.titleText.visibility = View.VISIBLE
+                        binding.ratingText.visibility = View.VISIBLE
+                        binding.episodesText.visibility = View.VISIBLE
+                        binding.genresText.visibility = View.VISIBLE
+                        binding.studiosText.visibility = View.VISIBLE
+                        binding.synopsisText.visibility = View.VISIBLE
+                        binding.synposisTextLabel.visibility = View.VISIBLE
+                    }
+                }
+                
                 uiState.anime?.let { anime ->
                     displayAnimeDetails(anime)
                 }
@@ -111,13 +137,13 @@ class AnimeDetailFragment : Fragment() {
                 
                 if (uiState.isOffline && uiState.anime != null) {
                     _binding?.let { binding ->
-                        if (!hasShownCachedDataSnackbar) {
+                        if (!cachedSnackbar) {
                             Snackbar.make(binding.root, "Showing cached data", Snackbar.LENGTH_SHORT).show()
-                            hasShownCachedDataSnackbar = true
+                            cachedSnackbar = true
                         }
                     }
                 } else if (!uiState.isOffline) {
-                    hasShownCachedDataSnackbar = false
+                    cachedSnackbar = false
                 }
             }
         }

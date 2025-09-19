@@ -9,6 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.anime.databinding.FragmentAnimeListBinding
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
@@ -22,7 +23,7 @@ class AnimeListFragment : Fragment() {
     
     private val viewModel: AnimeListViewModel by viewModels()
     private lateinit var animeAdapter: AnimeAdapter
-    private var hasShownCachedDataSnackbar = false
+    private var cachedSnackbar = false
     
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -52,8 +53,8 @@ class AnimeListFragment : Fragment() {
             layoutManager = LinearLayoutManager(context)
         }
         
-        binding.animeRecyclerView.addOnScrollListener(object : androidx.recyclerview.widget.RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: androidx.recyclerview.widget.RecyclerView, dx: Int, dy: Int) {
+        binding.animeRecyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView:RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 
                 val layoutManager = recyclerView.layoutManager as LinearLayoutManager
@@ -98,12 +99,12 @@ class AnimeListFragment : Fragment() {
                         binding.noNetworkImage.visibility = View.GONE
                         binding.animeRecyclerView.visibility = View.VISIBLE
                         
-                        if (!hasShownCachedDataSnackbar) {
+                        if (!cachedSnackbar) {
                             Snackbar.make(binding.root, "Showing cached data", Snackbar.LENGTH_SHORT).show()
-                            hasShownCachedDataSnackbar = true
+                            cachedSnackbar = true
                         }
                     } else if (!uiState.isOffline) {
-                        hasShownCachedDataSnackbar = false
+                        cachedSnackbar = false
                     }
                 }
             }

@@ -18,10 +18,5 @@ interface AnimeDao {
     
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAnimeList(animeList: List<Anime>)
-    
-    @Query("DELETE FROM anime")
-    suspend fun deleteAllAnime()
-    
-    @Query("SELECT COUNT(*) FROM anime")
-    suspend fun getAnimeCount(): Int
+
 }
