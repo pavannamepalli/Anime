@@ -7,7 +7,7 @@ A modern Android application that fetches and displays anime series using the Ji
 ### 1. Anime List Page (Home Screen)
 - **API Integration**: Fetches popular/top-rated anime from Jikan API
 - **Display Fields**:
-  - Anime Title (English preferred, fallback to original)
+  - Anime Title 
   - Number of Episodes
   - Rating (MyAnimeList score)
   - Poster Image with smooth loading
